@@ -63,11 +63,11 @@
 
 :root {
   /* Color */
-  --ink: #000000;
-  --paper: #FFFFFF;
-  --accent: #000000;      /* v02: the violet accent is removed; buttons are shades of black */
-  --footer: #F2F2F2;      /* v03: neutral light grey; the style's warm #E8E6E6 read as yellowish */
-  --label: #595959;       /* form field labels */
+  --ink: #1F0909;          /* 1.2.0 Newsprint: ink of the Typora Newsprint theme */
+  --paper: #F3F2EE;        /* 1.2.0 Newsprint: greyish newsprint paper */
+  --accent: #1F0909;      /* v02: the violet accent is removed; buttons are shades of black */
+  --footer: #E7E5DE;      /* v03: neutral light grey; the style's warm #E8E6E6 read as yellowish */
+  --label: #62575A;       /* form field labels */
   --success: #1E7E61;     /* form confirmation message */
 
   /* Type */
@@ -102,10 +102,10 @@
   --measure: 740px;       /* article text column */
 
   /* Added for Arbor genealogica (see style.md) */
-  --rule-inner: 1px solid #CCCCCC;   /* thin line inside a card, as in the style preview */
-  --private: #F5F5F5;                /* marks details hidden from the public version: a very light neutral grey */
-  --fan-empty: #F8F8F8;              /* unknown ancestors in the fan: very light grey tiles */
-  --ink-2: #3A3A3A;                  /* button hover: a shade of black */
+  --rule-inner: 1px solid #CFCCC3;   /* thin line inside a card, as in the style preview */
+  --private: #E9E7E1;                /* marks details hidden from the public version: a very light neutral grey */
+  --fan-empty: #EBEAE5;              /* unknown ancestors in the fan: very light grey tiles */
+  --ink-2: #4A3838;                  /* button hover: a shade of black */
   --plate: 1400px;                   /* fan, tree and map: wider than --content */
   --type-label: 13px / 26px;         /* tracked label inside a card */
   --type-masthead-s: 52px / 62px;    /* v02: the masthead is much smaller than the style's 124 px */
