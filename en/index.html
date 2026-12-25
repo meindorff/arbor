@@ -6,12 +6,17 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Arbor genealogica</title>
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../css/gazette.css">
+<link rel="preload" href="../fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className=""+(/^#./.test(location.hash)&&true?" person":"")</script>
 <style>
 #gate{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:20px}
-#gate h1{font-family:ArborCinzel,serif;font-weight:400;text-transform:uppercase;letter-spacing:.24em;font-size:26px;margin:0;padding-left:.24em;text-align:center}
+#gate h1{font:700 clamp(32px,6vw,52px)/1.2 var(--display);margin:0;text-align:center;color:var(--ink)}
 #gform{display:flex;gap:8px}
-#gpw{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line,#ccc);border-radius:6px;background:transparent;color:inherit;width:220px}
-#gbtn{font:inherit;font-size:15px;padding:9px 16px;border:1px solid var(--line,#ccc);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+#gpw{font:inherit;font-size:16px;padding:9px 12px;border:var(--rule);border-radius:0;background:var(--paper);color:var(--ink);width:220px}
+#gbtn{font:inherit;font-size:15px;padding:9px 18px;border:var(--rule);border-radius:0;background:var(--ink);color:var(--paper);cursor:pointer}
 #gmsg{min-height:1.4em;color:var(--mute,#888);font-size:14px;margin:0}
 .gforget{font-size:11px;color:var(--mute);opacity:.55;margin-left:16px}
 </style>

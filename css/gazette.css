@@ -1,0 +1,329 @@
+/* Arbor genealogica, Cabinet Gazette branch.
+   A skin layered over the main site's css/site.css: that file keeps the layout mechanics
+   (fan, tree, map), this one sets the look. All values come from tokens.css. */
+
+/* ---------- Base ---------- */
+:root { color-scheme: light; --bg: var(--paper); --mute: var(--label); --line: var(--ink); --soft: var(--paper); }
+*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; }
+html, body { background: var(--paper); color: var(--ink); }
+/* the footer strip always sits at the bottom of the window, even on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > .band:first-of-type { flex: 1 0 auto; padding-bottom: 80px; }
+body > .band { flex: none; }
+body { font: var(--light) var(--type-teaser) var(--text); }
+b, strong, th { font-weight: var(--heavy); }
+a { color: inherit; text-underline-offset: 3px; }
+button, input { font-family: var(--text); border-radius: 0; }
+:focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0; line-height: 1.25; }
+
+/* ---------- Grid ---------- */
+.band { padding: 0 var(--edge); }
+.wrap { max-width: none; }
+.main { display: block; margin-top: 0; }
+.main > * { width: min(var(--content), 100%); margin-inline: auto; }
+.main > #fanview, .main > #treeview, .main > #mapview { width: min(var(--plate), 100%); }
+
+/* ---------- Masthead ----------
+   Site pages: "Arbor genealogica" is the masthead.
+   A person's page: the person's name is the masthead and "Arbor genealogica" moves to the small tracked line above it. */
+.masthead { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 0 40px; }
+.masthead h1.arbor, .masthead .pname { margin: 0; padding: 0; font: 700 var(--type-masthead-s) var(--display); font-size: clamp(32px, 6vw, 52px); line-height: 1.2;
+  letter-spacing: 0; text-transform: none; color: var(--ink); text-wrap: balance; }
+.masthead .pname:empty { display: none; }
+.masthead:has(.pname:not(:empty)) h1.arbor { font: 400 var(--type-tagline) var(--display); letter-spacing: var(--track); padding-left: var(--track); }
+.masthead .psub { margin: 12px 0 0; max-width: var(--measure); font: var(--light) var(--type-teaser) var(--text); color: var(--ink); }
+.masthead .home { color: inherit; text-decoration: none; }
+.masthead .home:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* no jump on page change: the person's page is known from the address before the script runs,
+   so the masthead takes its final shape at once and keeps a line for the name */
+html.person .masthead h1.arbor { font: 400 var(--type-tagline) var(--display); letter-spacing: var(--track); padding-left: var(--track); }
+html.person .masthead .pname { display: block; min-height: 1.2em; }
+/* the unlocked copy shows the private tab and button from the first paint, not when the private file arrives */
+html.open body:not(.pvon) .tabs a.pvonly { display: grid !important; }
+html.open body:not(.pvon) .dnabtn.pvonly { display: inline-flex !important; }
+
+/* ---------- Navigation: a table row between two rules ---------- */
+.tabs { display: block; max-width: none; margin: 0; gap: 0; border-block: var(--rule); font: var(--light) var(--type-nav) var(--text); }
+.tabs .cells { display: flex; width: min(var(--content), 100%); margin-inline: auto; border-left: var(--rule); }
+.tabs a { flex: 1; display: grid; place-items: center; min-height: 50px; margin: 0; padding: 4px 8px; text-align: center;
+  border: 0; border-right: var(--rule); font: inherit; color: var(--ink); text-decoration: none; }
+.tabs a:hover { text-decoration: underline; }
+.tabs a[aria-selected="true"] { color: var(--ink); font-weight: var(--heavy); border-bottom: 0; }
+.tabs .burger { display: none; width: 100%; height: 50px; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+
+/* ---------- Landing ---------- */
+.landing { text-align: left; margin: 64px auto 0; max-width: none; }
+.lchoose { font: 700 var(--type-form-heading) var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); text-align: center; margin: 0 0 40px; }
+.lgrid { gap: 30px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.lbr { align-items: flex-start; gap: 6px; padding: 28px 24px 24px; border: var(--rule); background: var(--paper); transition: none; }
+.lbr::before { content: ""; width: 12px; height: 12px; background: var(--c); margin-bottom: 14px; }
+.lbr:hover { transform: none; border-color: var(--ink); }
+.lbr:hover .lfam { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.lfam { font: var(--heavy) var(--type-card-title) var(--text); letter-spacing: 0; text-transform: none; }
+.lwho { font: var(--light) var(--type-teaser) var(--text); }
+.lyrs { font: var(--light) var(--type-meta) var(--text); color: var(--ink); }
+
+/* ---------- Lead: the fan in a frame ---------- */
+.lead { position: relative; border: 0; margin-top: 24px; }  /* v04: no frame around the fan */
+.fscroll { width: auto; margin: 0; padding: 0; }
+.fig text { font-family: var(--text); font-weight: 400; letter-spacing: 0; }
+.fig .nm { font-family: var(--text); font-weight: 700; }
+.fig .mu { fill: var(--label); }
+.fig .w { stroke: var(--paper); stroke-width: 1; transition: none; }
+.fig .w:hover { opacity: .85; }
+.fig .w.hyp { stroke: var(--label); stroke-dasharray: 4 3; stroke-width: 1; }
+.fig .w { stroke-width: 1.5; }
+.fig .w.empty { fill: var(--fan-empty); stroke: var(--paper); stroke-width: 1.5; }
+.fig .w.sel { stroke: var(--ink); stroke-width: 3; }
+#fan .w.dnaY { stroke: var(--dna-y); } #fan .w.dnaM { stroke: var(--dna-m); }
+.swipe { font: var(--light) var(--type-meta) var(--text); color: var(--ink); margin: 8px 0 0; }
+.legend { justify-content: flex-start; gap: 8px 28px; margin: 12px 0 0; padding: 14px 0; border-top: 0; justify-content: center; font: var(--light) var(--type-nav) var(--text); color: var(--ink); }
+.legend i { width: 12px; height: 12px; }
+.legend i.h { border: 1px dashed var(--ink); }
+.more circle { stroke-width: 1; }
+
+/* ---------- Buttons ---------- */
+.tgl { gap: 12px; margin: 40px 0 0; padding: 24px 0; border-block: var(--rule); }
+.dnabtn, .treeview .tvb, .mvb, .back, #docdlg .mkt, .mvzoom button, .pvact button {
+  border: var(--rule); background: var(--paper); color: var(--ink); min-height: 44px; padding: 0 20px;
+  font: var(--light) var(--type-nav) var(--text); cursor: pointer; transition: background-color .4s, color .4s; }
+.dnabtn:hover, .treeview .tvb:hover:not(:disabled), .mvb:hover, .back:hover, #docdlg .mkt:hover, .mvzoom button:hover, .pvact button:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--paper); }
+.dnabtn[aria-pressed="true"], .tvb.on, .mvb[aria-pressed="true"], .act, .pvact button[type=submit] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.dnabtn[aria-pressed="true"]:hover, .treeview .tvb.on:hover, .mvb[aria-pressed="true"]:hover, .act:hover, .pvact button[type=submit]:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--paper); }
+.act { border: 0; min-height: 44px; padding: 0 28px; font: var(--light) var(--type-teaser) var(--text); transition: background-color .4s, color .4s; }
+/* the script writes an emoji into these two labels; show the plain label from the attributes instead */
+.dnabtn[data-off] { font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
+.dnabtn[data-off]::after { content: attr(data-off); font: var(--light) var(--type-nav) var(--text); line-height: 1; }
+.dnabtn[data-off][aria-pressed="true"]::after { content: attr(data-on); }
+
+/* ---------- Person card: one frame, feed and sidebar divided by a rule ---------- */
+.card { border: var(--rule); padding: 0; margin-top: 64px; gap: 0; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); scroll-margin-top: 24px; }
+.card > .hd { padding: 40px 40px 32px; border-bottom: var(--rule); }
+.card > div:not(.hd):not(.who):not(.dq) { padding: 8px 40px 40px; }
+.card > .hd + div { border-right: var(--rule); }
+.card > .dq + .hd + div, .card > .hd + div { border-right: var(--rule); }
+.card h2 { font: 700 var(--type-article-title) var(--display); font-size: clamp(28px, 4vw, 40px); line-height: 1.25; margin: 0; }
+.card .yrs { font: var(--light) var(--type-body) var(--text); color: var(--ink); margin: 8px 0 0; }
+.tag { margin-top: 12px; padding: 0; background: none; font: var(--light) var(--type-meta) var(--text); color: var(--ink); }
+.card .ph { width: 132px; height: 132px; border: var(--rule); }
+.card h3, .dna h4, .mvside h3, .addv h3, .who .gh, .trow > h4 {
+  font: var(--light) var(--type-label) var(--text); letter-spacing: var(--track); text-transform: uppercase; color: var(--ink); margin: 32px 0 10px; }
+.card ul.hl li, .card ul.srcs li { border-bottom: var(--rule-inner); }
+.card ul.hl small, .card ul.srcs small, .tl .ty small, .tl .tlc small, .ev small, .doc small { color: var(--label); }
+.card p.sibn { color: var(--label); }
+.gal { gap: 10px; }
+.gph { border: var(--rule); background: var(--paper); }
+.gph img { transition: none; } .gph:hover img { transform: none; }
+.doc { border: var(--rule); padding: 0; gap: 14px; }
+.doc img { width: 72px; height: 72px; border-right: var(--rule); background: var(--paper); }
+.doc span { padding: 8px 12px 8px 0; font-size: 15px; }
+.doc:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.note { background: none; padding: 12px 0 0; margin: 0 0 12px; border-top: var(--rule-inner); font: var(--light) var(--type-teaser) var(--text); }
+h3 + .note { border-top: 0; padding-top: 0; }
+.card .dq { margin: 0; padding: 20px 40px; border: 0; border-bottom: var(--rule); background: none; color: var(--ink); grid-column: 1 / -1; font: var(--light) var(--type-teaser) var(--text); }
+.card .dq.doubt, .card .dq.unv { background: none; border: 0; border-bottom: var(--rule); color: var(--ink); }
+.card .dq b { font: var(--light) var(--type-label) var(--text); letter-spacing: var(--track); text-transform: uppercase; }
+.dqm { background: var(--ink); color: var(--paper); }
+/* relatives: plain text links, not chips */
+.rel { display: block; }
+.chip { display: block; width: 100%; min-height: 0; padding: 9px 0; border: 0; border-bottom: var(--rule-inner); background: none; font: var(--light) var(--type-teaser) var(--text); color: var(--ink); text-align: left; cursor: pointer; }
+.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
+.chip .half { color: var(--label); }
+.kw small { color: var(--label); }
+/* timeline */
+.tl { font: var(--light) var(--type-teaser) var(--text); }
+.tl .ty { font-weight: var(--heavy); }
+.tl .ty small { font-weight: var(--light); }
+.tl .dot::before { width: 1px; left: 5.5px; background: var(--ink); }
+.tl .dot::after { width: 9px; height: 9px; left: 1.5px; top: 6px; background: var(--ink); }
+.tl .kin .dot::after { background: var(--paper); border: 1px solid var(--ink); }
+.tl .kin .tlc { color: var(--ink); }
+.tl .kin b { font-weight: var(--light); }
+.tl .lnk, .note .lnk, .addv .lk, .elog p.ep.frag .lk { text-decoration-color: var(--ink); text-decoration-thickness: 1px; }
+.ev dt { color: var(--label); }
+.who .gl { border-top: var(--rule-inner); font-weight: var(--heavy); }
+.who .gl small, .who .yr, .who .nn { color: var(--label); }
+.who .cp { border-left: 0; padding-left: 20px; position: relative; }
+.who .cp::before { content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; background: var(--c); }
+.card > .who { padding: 0 40px 32px; }
+.stat b { font: 700 var(--type-form-heading) var(--display); }
+.stat span, .hint { color: var(--ink); }
+
+/* private details stay marked, as on the main site */
+.pv { background: var(--private); }
+.pvblk { background: var(--private) !important; }
+.card .pvblk { outline: 6px solid var(--private); }
+.doc.pvblk { outline: 0; }
+
+/* ---------- DNA ---------- */
+.dna { margin-top: 30px; border: var(--rule); padding: 32px 40px; }
+.dna.pvblk { padding: 32px 40px; }
+.dna h3 { font: var(--heavy) var(--type-lead-title) var(--text); margin: 0 0 8px; }
+.dline { border: var(--rule); border-left: var(--rule); padding: 16px 20px; }
+.dline.y, .dline.m { background: var(--paper); border-color: var(--ink); }
+.dline b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--dna-y); }
+.dline.m b::before { background: var(--dna-m); }
+.dline .hg { font: var(--heavy) var(--type-card-title) var(--text); }
+.bar { height: 14px; border: var(--rule); }
+
+/* ---------- Tree ---------- */
+.treeview { margin-top: 48px; --mute: transparent; --line: transparent; } /* people outside the five branches get no colour key */
+.treeview .tvh { margin: 0 0 20px; }
+.treeview .tvh p, .treeview .tvc + p { font: var(--light) var(--type-teaser) var(--text); color: var(--ink); }
+.treeview input, .pvdlg input { height: 44px; min-height: 44px; padding: 0 12px; border: var(--rule); background: var(--paper); color: var(--ink); font: var(--light) var(--type-nav) var(--text); }
+.treeview .tvb:disabled { opacity: 1; color: var(--label); border-style: dashed; }
+.tmode .tvb:last-child, .tmode .tvb + .tvb { margin-left: -1px; }
+.ftwrap { border: var(--rule); background: var(--paper); }
+.ftl path { stroke: var(--ink); stroke-width: 1; opacity: 1; }
+.ftl path.mar { stroke-width: 1; opacity: 1; }
+.tc, .ftn .tc { border: var(--rule); border-left: var(--rule); background: linear-gradient(var(--c, transparent), var(--c, transparent)) 6px 6px / 8px 8px no-repeat var(--paper); padding-left: 20px; color: var(--ink); }
+.tc:hover { border-color: var(--ink); border-left-color: var(--ink); }
+.tc:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.tc img { border: var(--rule); }
+.tc b { font-weight: var(--heavy); }
+.tc span, .tc em { color: var(--label); }
+.fta .tc.ancb { border: var(--rule); border-left: var(--rule); }
+.fta .tc.ancb b::before { color: var(--ink); }
+.tc.me { border: var(--rule); border-left: var(--rule); }
+.tc.me b { text-decoration: underline; text-underline-offset: 3px; }
+.tc.dim { opacity: 1; border-style: dashed; }
+.ftn .tc.pick { outline: 2px solid var(--ink); outline-offset: 2px; }
+.trow + .trow::before, .tfam > .tline { border-color: var(--ink); }
+.tfam > small, .tand, .tempty, .ftg { color: var(--label); }
+
+/* ---------- Map ---------- */
+.mapview { margin-top: 48px; }
+.mapview .mvh { align-items: flex-start; margin: 0 0 24px; }
+.mapview .mvh h2 { font: 700 var(--type-article-title) var(--display); }
+.mapview .mvh p, .mvnote, .mvtime small { font: var(--light) var(--type-nav) var(--text); color: var(--ink); }
+.mvc .sep { background: var(--ink); height: 44px; }
+.mvb i { width: 10px; height: 10px; }
+.mvb.fam, .mvb.fam[aria-pressed="true"] { background: var(--paper); color: var(--ink); border: var(--rule); }
+.mvb.fam[aria-pressed="false"] { opacity: 1; color: var(--label); border-style: dashed; }
+.mvb.fam:hover, .mvb.fam[aria-pressed="true"]:hover { background: var(--ink-2); color: var(--paper); border-color: var(--ink-2); }
+.mvmap { border: var(--rule); background: var(--paper); }
+.mvmap .land { fill: var(--paper); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mvmap .brd { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; }
+.mvmap .mkad { fill: none; stroke: var(--ink); opacity: 1; }
+.mvmap .grat { stroke: #CCCCCC; stroke-width: 1; }
+.mvmap .cl { fill: var(--label); font-family: var(--text); font-weight: var(--light); } /* keeps the main site's tighter tracking: at 0.4em neighbouring country names collide */
+.mvmap .pt circle { stroke: var(--paper); }
+.mvmap .pt.sel circle { stroke: var(--ink); }
+.mvmap .pl { font-family: var(--text); font-weight: var(--heavy); stroke: var(--paper); }
+.mvmap .pl.a { font-weight: var(--light); }
+.mvyr { font: 700 var(--type-article-title) var(--display); opacity: 1; }
+.mvzoom button { width: 44px; height: 44px; min-height: 0; padding: 0; font-size: 20px; }
+.mvzoom { gap: 0; } .mvzoom button + button { margin-top: -1px; }
+.mvtime input { accent-color: var(--ink); }
+.mvside { border: var(--rule); padding: 8px 24px 16px; }
+.mvside h3 { margin-top: 16px; }
+.mvside .sub, .mvside .mve, .mvside .pli small, .mvside .who .cardl, .mvside .back2 { color: var(--label); }
+.mvside li { border-top: var(--rule-inner); }
+.mvside .who button { font-weight: var(--heavy); }
+
+/* ---------- Elogium and Addenda: an article in one frame ---------- */
+.elog, .elog.addv { width: min(940px, 100%); max-width: none; margin: 64px auto 0; padding: 72px 99px; border: var(--rule); }
+.elog h2, .addv #addh { font: 700 var(--type-article-title) var(--display); letter-spacing: 0; text-transform: none; text-align: left; padding: 0; margin: 0 0 32px; }
+.elog .esub:empty { display: none; }
+.addv #addh { margin-bottom: 8px; }
+.elog .esub { font: var(--light) var(--type-teaser) var(--text); font-style: normal; text-align: left; color: var(--ink); margin: 0 0 32px; }
+.elog p.ep, .addv .ap { font: var(--light) var(--type-body) var(--text); max-width: var(--measure); text-align: left; text-indent: 0; hyphens: manual; margin: 0 0 27px; }
+.elog p.ep .en { font-weight: var(--heavy); font-variant-numeric: normal; }
+.elog p.ep.frag { font: var(--light) var(--type-teaser) var(--text); color: var(--label); margin: 0 0 8px; }
+.elog p.ep.pvblk { outline: 8px solid var(--private); }
+.addv h3 { margin: 48px 0 12px; }
+.addv table.at { font: var(--light) 14px/21px var(--text); }
+.addv table.at th { font: var(--light) var(--type-meta) var(--text); color: var(--label); border-bottom: var(--rule); }
+.addv table.at td { border-bottom: var(--rule-inner); }
+.addv table.at tr:last-child td { border-bottom: var(--rule); }
+.addv ul.al { font: var(--light) var(--type-teaser) var(--text); }
+
+/* Elogium told by family: four headed chapters */
+.elogown { padding: 8px 24px 4px; margin: 0 -24px; }
+.elogown h3 { font: 700 var(--type-lead-title) var(--display); margin: 48px 0 20px; }
+.elogown h3:first-child { margin-top: 16px; }
+.elogown .lk { color: inherit; text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.elogown p.ep.pvblk, .elogown p.ep { outline: 0; }
+
+/* ---------- Everyone by family ---------- */
+.fams { background: var(--paper); margin: 0 var(--edge) 0; padding: 24px 0 80px; border-top: var(--rule); }
+.fams .wrap { width: min(var(--content), 100%); margin-inline: auto; }
+.fams h2 { font: var(--light) var(--type-section) var(--text); letter-spacing: var(--track); text-transform: uppercase; margin: 0; }
+.fams .hint { font: var(--light) var(--type-teaser) var(--text); }
+.grid { gap: 30px; margin-top: 24px; }
+.fam { background: var(--paper); border: var(--rule); border-top: var(--rule); padding: 24px 24px 12px; }
+.fam h3 { font: var(--heavy) var(--type-card-title) var(--text); }
+.fam h3::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; background: var(--c); }
+.fam p, .py, .pp { color: var(--label); }
+.fam button { border-top: var(--rule-inner); font-family: var(--text); color: var(--ink); }
+.pn { font-weight: var(--heavy); }
+
+/* ---------- Photo and document viewer ---------- */
+#docdlg { border: var(--rule); }
+#docdlg .top { flex-direction: row; align-items: flex-start; text-align: left; }
+#docdlg h2 { font: var(--heavy) var(--type-card-title) var(--text); }
+#docdlg p, #docdlg .cnt { color: var(--ink); font: var(--light) var(--type-nav) var(--text); }
+#docdlg img { border: var(--rule); }
+#docdlg .x { width: 44px; height: 44px; border: var(--rule); background: var(--paper); transition: background-color .4s, color .4s; }
+#docdlg .x:hover { background: var(--ink-2); color: var(--paper); }
+#docdlg .nav { background: var(--ink); color: var(--paper); }
+#docdlg .tx th, #docdlg .tx td { border-top: var(--rule-inner); }
+#docdlg .tx thead th, #docdlg .tx tbody th { color: var(--label); }
+#docdlg .mk { border-radius: 50% !important; box-shadow: 0 0 0 1.5px rgba(214, 40, 40, .85) !important; }
+.srcl a { color: var(--ink); }
+
+/* ---------- Sign-in dialog ---------- */
+.pvdlg { border: var(--rule); padding: 32px; }
+#pvttl { font: 700 var(--type-lead-title) var(--display); letter-spacing: 0; text-transform: none; padding: 0; text-align: left; margin: 0 0 20px; }
+.pvdlg input { width: 100%; border: 0; border-bottom: var(--rule); padding: 0; font-size: 16px; }
+.pverr { color: var(--ink); font-weight: var(--heavy); }
+.pvact { gap: 12px; margin-top: 24px; }
+
+/* ---------- Footer strip ---------- */
+.band.src { margin-top: 0; padding: 28px var(--edge); border-top: 0; background: var(--footer); color: var(--ink); text-align: center; }
+.main:has(> #fanview:not([hidden])) ~ * { }
+.src .ftstat { font: var(--light) var(--type-nav) var(--text); opacity: 1; margin: 0 auto 8px; }
+.pvbar { margin: 0; }
+.pvlink, .langsw { font: var(--light) var(--type-meta) var(--text); color: var(--ink); opacity: 1; }
+.langsw b { font-weight: var(--heavy); }
+.langsw a { text-decoration: underline; }
+
+/* footer navigation */
+.src p.ftnav { margin: 0 0 10px; font: var(--light) var(--type-nav) var(--text); }
+.ftnav a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ftnav a[aria-current] { font-weight: var(--heavy); text-decoration: none; }
+.src .ftstat { min-height: 20px; }
+.elogown p.ep.wip { color: var(--label); }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1040px) {
+  .elog, .elog.addv { padding: 56px 48px; }
+}
+@media (max-width: 860px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card > .hd + div, .card > .dq + .hd + div { border-right: 0; border-bottom: var(--rule); }
+  .card > .hd, .card > div:not(.hd):not(.who):not(.dq), .card .dq { padding-inline: 24px; }
+  .card > .who { padding-inline: 24px; }
+  .elog, .elog.addv { padding: 40px 24px; margin-top: 40px; }
+  .dna, .dna.pvblk { padding: 24px; }
+}
+@media (max-width: 700px) {
+  .tabs { margin-inline: calc(-1 * var(--edge)); border-top: 0; }
+  .tabs .burger { display: block; }
+  .tabs .cells { display: none; border-left: 0; }
+  .tabs .cells.open { display: block; }
+  .tabs a { border-right: 0; border-top: var(--rule); min-height: 48px; }
+  .band:first-of-type .wrap { display: flex; flex-direction: column; }
+  .tabs { order: -1; }
+  .masthead { padding: 32px 0 20px; }
+  .masthead:has(.pname:not(:empty)) h1.arbor { font-size: 14px; line-height: 28px; }
+  .masthead + .tabs + .main, .main { border-top: var(--rule); }
+  .lead, .card, .treeview, .mapview { margin-top: 40px; }
+  .lchoose, .elog h2, .addv #addh, .mapview .mvh h2 { font-size: 30px; line-height: 38px; }
+  .landing { margin: 40px auto 0; }
+  .fams h2 { font-size: 16px; line-height: 32px; }
+  .card .ph { width: 96px; height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
