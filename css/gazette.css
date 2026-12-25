@@ -327,3 +327,23 @@ h3 + .note { border-top: 0; padding-top: 0; }
   .card .ph { width: 96px; height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Footer, 1.1.0: three ordered rows ----------
+   1. the summary line; 2. one row of links, all in the same type (Addenda, Private area, language, Sign out);
+   3. the build line, small and grey. */
+.band.src .wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.src .ftstat { margin: 0; max-width: var(--measure); }
+.src p.ftlinks { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 0; margin: 0; padding: 0;
+  font: var(--light) var(--type-nav) var(--text); color: var(--ink); }
+.ftlinks > * { margin: 0; padding: 0 18px; border: 0; border-left: var(--rule-inner); font: inherit; color: var(--ink); opacity: 1; letter-spacing: 0; background: none; line-height: 1.2; }
+.ftlinks > :first-child { border-left: 0; }
+.ftlinks > [hidden] { display: none; }
+.ftlinks a, .ftlinks button { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.ftlinks a:hover, .ftlinks button:hover { text-decoration-thickness: 2px; opacity: 1; }
+.ftlinks a[aria-current] { font-weight: var(--heavy); text-decoration: none; }
+.ftlinks .langsw { margin: 0; font: inherit; }
+.ftlinks .langsw b { font-weight: var(--heavy); }
+.src .ftmeta { margin: 0; font: var(--light) var(--type-meta) var(--text); color: var(--label); letter-spacing: 0; }
+@media (max-width: 560px) {
+  .ftlinks > * { padding: 0 12px; }
+}
