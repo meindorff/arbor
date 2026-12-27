@@ -38,7 +38,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0; l
 
 /* no jump on page change: the person's page is known from the address before the script runs,
    so the masthead takes its final shape at once and keeps a line for the name */
-html.person .masthead h1.arbor { font: 400 var(--type-tagline) var(--display); letter-spacing: var(--track); padding-left: var(--track); }
+html.person .masthead h1.arbor { font: 400 var(--type-tagline) var(--display); letter-spacing: var(--track); padding-left: var(--track); text-transform: uppercase; }
 html.person .masthead .pname { display: block; min-height: 1.2em; }
 /* the unlocked copy shows the private tab and button from the first paint, not when the private file arrives */
 html.open body:not(.pvon) .tabs a.pvonly { display: grid !important; }
