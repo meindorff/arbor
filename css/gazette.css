@@ -453,3 +453,22 @@ body[data-page="linea"] {
   .lin .l-row { grid-template-columns: 58px minmax(0, 1fr); }
   .lin .l-ylab { font-size: 15px; }
 }
+
+/* revision 1.3.1: generation labels, the direct line, the wide lifespan chart */
+.lin .l-who { margin: 0 0 6px; font: var(--heavy) 11px/1.3 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--label); }
+.lin svg.l-life .l-grp { font: var(--heavy) 11px var(--text); letter-spacing: .1em; text-transform: uppercase; fill: var(--label); }
+.lin svg.l-life .l-pname { font-size: 15px; }
+.lin svg.l-life .l-pdates { font-size: 12px; }
+.lin svg.l-life .l-seg { stroke-width: 7; }
+.lin svg.l-life .l-thin .l-pname { font-size: 13.5px; fill: var(--ink-2, var(--ink)); }
+.lin svg.l-life .l-thin .l-seg { stroke-width: 3.5; }
+.lin svg.l-life .l-bandlab { font-size: 12px; }
+.lin .l-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: var(--rule-inner); border-left: var(--rule-inner); }
+.lin .l-line li { border-right: var(--rule-inner); border-bottom: var(--rule-inner); background: var(--paper); }
+.lin .l-line a { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; align-content: start; padding: 12px 14px; text-decoration: none; height: 100%; }
+.lin .l-line a:hover, .lin .l-line a:focus-visible { background: var(--l-soft); }
+.lin .l-line b { grid-row: span 2; font: 700 22px/1 var(--display); min-width: 2.2ch; }
+.lin .l-line .l-ln { font: 400 16px/1.25 var(--display); }
+.lin .l-line .l-ld { font: var(--light) 12.5px/1.4 var(--text); color: var(--label); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .lin .l-line { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .lin .l-line { grid-template-columns: 1fr; } }
