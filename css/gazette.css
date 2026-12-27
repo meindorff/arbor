@@ -347,3 +347,109 @@ h3 + .note { border-top: 0; padding-top: 0; }
 @media (max-width: 560px) {
   .ftlinks > * { padding: 0 12px; }
 }
+
+/* ---------- Linea Kryndiniana (special project "Rozhdestveno, house 12") ----------
+   A chronicle on graph paper: a year spine in the middle, the family on the left, the country on the right.
+   Colours and type follow the theme tokens; only the squared paper is the page's own. */
+body[data-page="linea"] {
+  background-image: linear-gradient(rgba(31, 9, 9, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 9, 9, .055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.main > #lineaview { width: min(1180px, 100%); margin-top: 40px; }
+.lin { --l-red: var(--b2, #a3243b); --l-soft: rgba(31, 9, 9, .05); font: var(--light) var(--type-body) var(--text); color: var(--ink); }
+.lin a { color: inherit; }
+.lin-lede { margin: 0 auto 40px; max-width: var(--measure); font: var(--light) var(--type-teaser) var(--text); color: var(--label); text-align: center; }
+.lin-lede b { color: var(--ink); font-weight: var(--heavy); }
+.lin-block { padding-block: 28px; border-top: var(--rule-inner); }
+.lin-h { font: var(--heavy) var(--type-meta) var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--label); margin: 0 0 18px; }
+.lin .l-lifebox { overflow-x: auto; }
+.lin svg.l-life { width: 100%; min-width: 760px; display: block; }
+.lin svg.l-life .l-band { fill: rgba(31, 9, 9, .06); }
+.lin svg.l-life .l-bandlab { font: var(--heavy) 13px var(--text); fill: var(--label); }
+.lin svg.l-life .l-tick { stroke: #CFCCC3; stroke-width: 1; }
+.lin svg.l-life .l-ticklab { font: var(--light) 13px var(--text); fill: var(--label); font-variant-numeric: tabular-nums; }
+.lin svg.l-life .l-pname { font: 400 18px var(--display); fill: var(--ink); }
+.lin svg.l-life .l-pdates { font: var(--light) 13px var(--text); fill: var(--label); }
+.lin svg.l-life .l-seg { stroke: var(--ink); stroke-width: 9; }
+.lin svg.l-life .l-seg.l-dash { stroke-dasharray: 3 5; opacity: .45; }
+.lin svg.l-life .l-person:hover .l-seg, .lin svg.l-life .l-person:focus .l-seg { stroke: var(--l-red); }
+.lin .l-lifenote { font: var(--light) var(--type-meta) var(--text); color: var(--label); margin: 10px 0 0; }
+
+.lin .l-heads { position: sticky; top: 0; z-index: 25; background: var(--paper); border-bottom: var(--rule-inner); border-top: var(--rule);
+  font: var(--heavy) var(--type-meta) var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+.lin .l-heads-in, .lin .l-row { display: grid; grid-template-columns: minmax(0, 1fr) 128px minmax(0, .78fr); }
+.lin .l-heads-in > div { padding: 12px 0; }
+.lin .l-heads .l-h-fam { text-align: right; padding-right: 30px; color: var(--ink); }
+.lin .l-heads .l-h-yr { text-align: center; }
+.lin .l-heads .l-h-era { padding-left: 30px; }
+
+.lin .l-timeline { padding-bottom: 40px; }
+.lin .l-yr { position: relative; display: flex; justify-content: center; align-items: flex-start; padding-top: 18px; }
+.lin .l-yr::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: var(--rule-inner); }
+.lin .l-ylab { position: relative; background: var(--paper); padding: 2px 6px; font: 700 26px/1.1 var(--display); font-variant-numeric: lining-nums; white-space: nowrap; text-align: center; }
+.lin .l-dot { position: relative; width: 9px; height: 9px; margin-top: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid #CFCCC3; }
+.lin .l-row.l-gap .l-yr { padding: 6px 0 10px; }
+.lin .l-row.l-gap .l-yr::before { border-left-style: dashed; }
+.lin .l-row.l-gap .l-yr span { position: relative; background: var(--paper); font: var(--light) var(--type-meta) var(--text); color: var(--label); padding: 2px 4px; }
+
+.lin .l-fam { position: relative; padding: 8px 18px 22px 0; min-width: 0; }
+.lin .l-entry { position: relative; max-width: 34rem; margin-left: auto; padding: 10px 14px 12px; border-left: 2px dotted rgba(31, 9, 9, .4); transition: background-color .15s, border-color .15s; }
+.lin .l-entry:hover, .lin .l-entry:focus-within, .lin .l-entry.l-open { background: var(--l-soft); border-left: 2px solid var(--ink); }
+.lin .l-entry:focus { outline: none; }
+.lin .l-entry:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lin .l-txt { margin: 0 0 6px; }
+.lin .l-pull { margin: 4px 0 8px; font: italic 400 clamp(26px, 3.2vw, 36px)/1.1 var(--display); color: var(--ink); }
+.lin blockquote { margin: 8px 0 10px; padding-left: 14px; border-left: 2px solid var(--ink); font: italic 400 19px/1.45 var(--display); color: var(--ink); }
+.lin .l-note, .lin .l-doc { margin: 8px 0 4px; font: var(--light) 13px/1.5 var(--text); }
+.lin .l-note { color: var(--label); }
+.lin .l-doc { color: var(--ink); }
+.lin .l-note span:not([data-pv]):not(.pv), .lin .l-doc > span:first-child { margin-right: 8px; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: var(--heavy); }
+.lin .l-note > span:first-child { color: var(--l-red); }
+.lin .l-doc a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lin .l-chip { margin-top: 6px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; font: var(--heavy) 11.5px/1 var(--text); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink); border: 1px dashed var(--ink); border-radius: 0; padding: 6px 8px; }
+.lin .l-chip:hover, .lin .l-chip[aria-expanded="true"] { border-style: solid; background: var(--ink); color: var(--paper); }
+.lin .l-era-m { display: none; }
+.lin .lin-pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.lin .lin-pic { appearance: none; -webkit-appearance: none; padding: 0; border: var(--rule-inner); background: var(--paper); cursor: zoom-in; line-height: 0; }
+.lin .lin-pic img { display: block; height: 84px; width: auto; max-width: 150px; object-fit: cover; }
+.lin .lin-pic:hover, .lin .lin-pic:focus-visible { border-color: var(--ink); }
+
+.lin .l-era { padding: 20px 0 18px 30px; min-width: 0; }
+.lin .l-era p { margin: 0; max-width: 36ch; font: var(--light) 14px/1.55 var(--text); color: var(--label); position: relative; padding-left: 18px; }
+.lin .l-era p::before { content: ""; position: absolute; left: 0; top: .78em; width: 10px; border-top: 1px solid var(--label); }
+.lin .l-row.l-only-era .l-era p { font-size: 15px; color: var(--ink); font-weight: var(--heavy); }
+.lin .l-row.l-only-era .l-ylab { font: var(--light) 16px var(--text); color: var(--label); padding-top: 6px; }
+.lin .l-row.l-only-era { min-height: 64px; }
+
+.lin .l-ms { display: none; margin: 0; z-index: 20; position: absolute; top: -4px; left: calc(100% + 18px + 128px + 14px); width: min(430px, 36vw);
+  background: #fff; padding: 8px 8px 6px; border: var(--rule-inner); box-shadow: 0 14px 40px rgba(31, 9, 9, .18); transform: rotate(-.7deg); pointer-events: none; }
+.lin .l-ms img { display: block; width: 100%; height: auto; }
+.lin .l-ms figcaption { font: var(--heavy) 11px/1 var(--text); color: var(--label); letter-spacing: .1em; text-transform: uppercase; padding: 7px 2px 1px; text-align: right; }
+@media (hover: hover) and (min-width: 900px) {
+  .lin .l-entry:hover .l-ms, .lin .l-entry:focus-within .l-ms { display: block; }
+}
+.lin .l-entry.l-open .l-ms { display: block; }
+.lin-foot { border-top: var(--rule-inner); padding-block: 26px 8px; font: var(--light) 13px/1.6 var(--text); color: var(--label); }
+.lin-foot p { margin: 0 0 6px; max-width: 80ch; }
+
+@media (max-width: 899px) {
+  .lin .l-heads { display: none; }
+  .lin .l-row { grid-template-columns: 70px minmax(0, 1fr); grid-template-areas: "yr fam" "yr era"; }
+  .lin .l-row > .l-yr { grid-area: yr; padding-top: 14px; }
+  .lin .l-row > .l-fam { grid-area: fam; padding: 4px 0 18px 10px; }
+  .lin .l-row > .l-era { grid-area: era; display: none; }
+  .lin .l-row.l-only-era > .l-era { display: block; padding: 14px 0 14px 10px; }
+  .lin .l-row.l-only-era > .l-fam { display: none; }
+  .lin .l-row.l-gap > .l-fam, .lin .l-row.l-gap > .l-era { display: none; }
+  .lin .l-ylab { font-size: 18px; padding: 2px 2px; }
+  .lin .l-entry { margin-left: 0; max-width: none; }
+  .lin .l-era-m { display: block; margin: 0 0 8px; font: var(--light) 13px/1.5 var(--text); color: var(--label); }
+  .lin .l-ms { position: static; width: 100%; transform: none; margin-top: 12px; pointer-events: auto; box-shadow: none; }
+  .lin .l-era p { max-width: none; }
+  .lin-lede { text-align: left; }
+}
+@media (max-width: 480px) {
+  .lin .l-row { grid-template-columns: 58px minmax(0, 1fr); }
+  .lin .l-ylab { font-size: 15px; }
+}
